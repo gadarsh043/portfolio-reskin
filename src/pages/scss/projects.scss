@@ -1,0 +1,587 @@
+// Projects page - Clean and efficient
+.projects-page {
+  min-height: 100vh;
+
+  // Header section
+  .projects-header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    .projects-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--dark-neutral);
+      margin: 0 0 0.5rem 0;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .projects-subtitle {
+      font-size: 1.2rem;
+      color: var(--secondary-color);
+      font-weight: 500;
+      margin: 0;
+      opacity: 0.8;
+    }
+  }
+
+  // Category filters
+  .category-filters {
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    padding: 0 2rem;
+
+    .filters-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      
+      .category-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border: 2px solid #e2e8f0;
+        background: white;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #475569;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+          border-color: var(--category-color);
+          color: var(--category-color);
+        }
+
+        &.active {
+          background: var(--category-color);
+          border-color: var(--category-color);
+          color: white;
+          transform: translateY(-2px);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-icon {
+          font-size: 1.1rem;
+        }
+
+        .category-name {
+          font-weight: 600;
+        }
+
+        .category-count {
+          background: rgba(0, 0, 0, 0.1);
+          color: inherit;
+          font-size: 0.8rem;
+          padding: 0.2rem 0.6rem;
+          border-radius: 12px;
+          font-weight: 700;
+        }
+
+        &.active .category-count {
+          background: rgba(255, 255, 255, 0.25);
+          color: white;
+        }
+      }
+    }
+  }
+
+  // Projects container
+  .projects-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      justify-items: center;
+      
+      .project-card {
+        max-width: 400px;
+        width: 100%;
+        --card-background-color: unset !important;
+      }
+    }
+  }
+
+  // Project cards
+  .project-card {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    &:hover {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    &.has-demo {
+      border-left: 4px solid var(--primary-color);
+    }
+
+    &.code-only {
+      border-left: 4px solid var(--secondary-color);
+    }
+
+    // Project preview - only for live demo projects
+    .project-preview {
+      position: relative;
+      height: 120px;
+      overflow: hidden;
+
+      .project-iframe {
+        border: none;
+        transform: scale(0.8);
+        transform-origin: top left;
+        width: 125%;
+        height: 125%;
+        pointer-events: none;
+        filter: blur(0.5px);
+        transition: filter 0.3s ease;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      .iframe-error {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f3f4f6;
+        color: #6b7280;
+        font-size: 0.9rem;
+      }
+
+      // Floating overlay
+      .floating-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: all 0.3s ease;
+        z-index: 10;
+        backdrop-filter: blur(2px);
+      }
+
+      .floating-actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .floating-icon {
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+
+        svg {
+          width: 20px;
+          height: 20px;
+          transition: all 0.3s ease;
+        }
+
+        &:hover {
+          transform: translateY(-8px) scale(1.1);
+          box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+        }
+
+        &.github-icon {
+          svg {
+            color: #333;
+          }
+          
+          &:hover {
+            background: #333;
+            border-color: #333;
+            
+            svg {
+              color: white;
+            }
+          }
+        }
+
+        &.demo-icon {
+          svg {
+            color: var(--primary-color);
+          }
+          
+          &:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            
+            svg {
+              color: white;
+            }
+          }
+        }
+      }
+    }
+
+    // Project info
+    .project-info {
+      padding: 0.75rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+
+      .project-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        margin-bottom: 0.5rem;
+        gap: 0.4rem;
+      }
+
+      .project-name {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--dark-neutral);
+        margin: 0;
+        line-height: 1.3;
+        width: 100%;
+      }
+
+      .category-badge {
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        align-self: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .project-description {
+        color: #6b7280;
+        line-height: 1.5;
+        margin-bottom: 0.5rem;
+        flex: 1;
+        font-size: 0.85rem;
+      }
+
+      .project-tech {
+        padding-top: 0.5rem;
+        margin-top: auto;
+        border-top: 1px solid #f3f4f6;
+
+        .tech-label {
+          font-weight: 600;
+          color: var(--primary-color);
+          margin-right: 0.5rem;
+          font-size: 0.8rem;
+        }
+
+        .tech-stack {
+          color: #6b7280;
+          font-size: 0.8rem;
+          font-weight: 500;
+        }
+      }
+    }
+
+    // Project actions
+    .project-actions {
+      padding: 0.75rem;
+      display: flex;
+      gap: 0.6rem;
+
+      .github-btn,
+      .demo-btn {
+        flex: 1;
+        min-height: 44px;
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        font-size: 0.8rem;
+        cursor: pointer;
+        border: 1px solid white;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+      }
+
+      .github-btn {
+        background: var(--dark-neutral);
+        color: white;
+
+        &:hover {
+          background: #1f2937;
+        }
+      }
+
+      .demo-btn {
+        background: var(--primary-color);
+        color: white;
+
+        &:hover {
+          background: #27ae60;
+        }
+      }
+    }
+
+    // Desktop: Hide traditional buttons for projects with demos, show floating icons
+    &.has-demo {
+      @media (min-width: 769px) {
+        .project-actions {
+          display: none;
+        }
+      }
+
+      .floating-overlay {
+        opacity: 0;
+      }
+
+      &:hover .floating-overlay {
+        opacity: 1;
+      }
+
+      &:hover .project-iframe {
+        filter: blur(0);
+      }
+    }
+  }
+
+  // Empty state (simplified)
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #64748b;
+
+    .empty-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      color: #475569;
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .projects-page {
+    .projects-header {
+      padding: 2rem 1rem 1rem;
+      margin-bottom: 2rem;
+
+      .projects-title {
+        font-size: 2.5rem;
+      }
+
+      .projects-subtitle {
+        font-size: 1rem;
+      }
+    }
+
+    .category-filters {
+      padding: 0 1rem;
+      margin-bottom: 1.5rem;
+
+      .filters-container {
+        gap: 0.5rem;
+
+        .category-btn {
+          padding: 0.5rem 1rem;
+          font-size: 0.85rem;
+
+          .category-name {
+            display: none;
+          }
+
+          .category-icon {
+            font-size: 1.2rem;
+          }
+        }
+      }
+    }
+
+    .projects-container {
+      padding: 0 1rem;
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+
+        .project-card {
+          max-width: none;
+        }
+      }
+    }
+
+    .project-card {
+      .project-preview {
+        height: 150px;
+
+        .floating-overlay {
+          opacity: 1 !important;
+          background: rgba(0, 0, 0, 0.4);
+        }
+
+        .floating-icon {
+          width: 50px;
+          height: 50px;
+
+          svg {
+            width: 24px;
+            height: 24px;
+          }
+        }
+      }
+
+      .project-info {
+        padding: 1rem;
+
+        .project-header {
+          gap: 0.5rem;
+        }
+
+        .project-name {
+          font-size: 1.2rem;
+        }
+      }
+
+      .project-actions {
+        padding: 1rem;
+        flex-direction: column;
+        gap: 0.75rem;
+
+        .github-btn,
+        .demo-btn {
+          min-height: 48px;
+        }
+      }
+
+      &.has-demo .project-actions {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-page {
+    .projects-header .projects-title {
+      font-size: 2rem;
+    }
+
+    .category-filters .filters-container .category-btn {
+      padding: 0.4rem 0.8rem;
+
+      .category-count {
+        font-size: 0.7rem;
+        padding: 0.15rem 0.5rem;
+      }
+    }
+
+    .project-card .project-actions .github-btn,
+    .project-card .project-actions .demo-btn {
+      font-size: 0.85rem;
+    }
+  }
+}
+
+// Dark mode
+@media (prefers-color-scheme: dark) {
+  .projects-page {
+    .projects-header .projects-title {
+      color: var(--light-neutral);
+    }
+
+    .category-filters .category-btn {
+      background: #374151;
+      border-color: #4b5563;
+      color: #cbd5e1;
+
+      &:hover {
+        background: #4b5563;
+      }
+
+      &.active {
+        color: white;
+      }
+    }
+
+    .project-card {
+      background: var(--dark-neutral);
+      border-color: #4b5563;
+
+      .project-preview .iframe-error {
+        background: #2d3748;
+        color: #a0aec0;
+      }
+
+      .project-info {
+        .project-name {
+          color: var(--light-neutral);
+        }
+
+        .project-description {
+          color: #d1d5db;
+        }
+
+        .project-tech {
+          border-color: #4b5563;
+
+          .tech-label {
+            color: var(--primary-color);
+          }
+
+          .tech-stack {
+            color: #d1d5db;
+          }
+        }
+      }
+    }
+
+    .empty-state {
+      color: #94a3b8;
+
+      h3 {
+        color: #cbd5e1;
+      }
+    }
+  }
+}
+  
